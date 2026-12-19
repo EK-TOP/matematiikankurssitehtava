@@ -66,6 +66,7 @@ route["Matka (m)"] = route["Etäisyys (m)"].cumsum()
 distance = route["Matka (m)"].iloc[-1]
 average_speed = distance / duration
 
+padding = int(5* sample_rate)
 padded = np.pad(signal, (padding, padding), mode="reflect")
 filter_frequencies = np.fft.rfftfreq(len(padded), d=1 / sample_rate)
 gain = (filter_frequencies >= 0.7) & (filter_frequencies <= 3.0)
