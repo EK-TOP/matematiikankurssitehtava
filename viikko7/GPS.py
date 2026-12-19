@@ -8,9 +8,6 @@ import pandas as pd
 import streamlit as st
 from streamlit_folium import st_folium
 
-
-
-DATA_URL = "https://raw.githubusercontent.com/EK-TOP/matematiikankurssitehtava/refs/heads/main/viikko7/location/Location.csv"
 TIME = "Time (s)"
 ACCURACY = "Horizontal Accuracy (m)"
 LATITUDE = "Latitude (°)"
@@ -42,9 +39,8 @@ st.set_page_config(page_title="GPS-mittauksen analyysi", layout="wide")
 st.title("GPS-mittauksen analyysi")
 
 
-df = pd.read_csv(f"{DATA_URL}/location/Location.csv")
-acc = pd.read_csv(f"{DATA_URL}/linearacceleration/Linear%20Acceleration.csv")
-
+df = pd.read_csv("https://raw.githubusercontent.com/EK-TOP/matematiikankurssitehtava/refs/heads/main/viikko7/location/Location.csv")
+acc = pd.read_csv("https://raw.githubusercontent.com/EK-TOP/matematiikankurssitehtava/refs/heads/main/viikko7/linearacceleration/Linear%20Acceleration.csv")
 acc_times = acc[TIME].to_numpy(dtype=float)
 route = df[
     df[ACCURACY].between(0, 5)
